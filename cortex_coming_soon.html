@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cortex IT Projects - Coming Soon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #050505;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Subtle background glow effect */
+    .bg-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0) 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      animation: pulse 8s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.5;
+      }
+
+      100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 1;
+      }
+    }
+
+    /* Grid overlay for a tech feel */
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: 1;
+      opacity: 0.5;
+    }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .logo-container {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .logo {
+      width: 320px;
+      max-width: 80vw;
+      height: auto;
+      filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.15));
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-15px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    .text-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .coming-soon {
+      font-size: 4.5rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4rem;
+      background: linear-gradient(90deg, #ffffff, #71717a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .tagline {
+      font-size: 1.25rem;
+      font-weight: 300;
+      color: #a1a1aa;
+      letter-spacing: 0.05rem;
+      max-width: 600px;
+      line-height: 1.6;
+      margin: 0 auto;
+    }
+
+    .notify-container {
+      display: flex;
+      gap: 0.5rem;
+      width: 100%;
+      max-width: 450px;
+      margin: 0 auto;
+    }
+
+    input[type="email"] {
+      flex: 1;
+      padding: 1.2rem 1.5rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      color: white;
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    input[type="email"]:focus {
+      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+    }
+
+    input[type="email"]::placeholder {
+      color: #71717a;
+    }
+
+    button {
+      padding: 0 2.5rem;
+      border-radius: 50px;
+      border: none;
+      background: #ffffff;
+      color: #000000;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    button:hover {
+      background: #e4e4e7;
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 2rem;
+      font-size: 0.75rem;
+      color: #52525b;
+      letter-spacing: 0.2rem;
+      text-transform: uppercase;
+      z-index: 10;
+    }
+
+    @media (max-width: 768px) {
+      .coming-soon {
+        font-size: 2.8rem;
+        letter-spacing: 0.2rem;
+      }
+
+      .tagline {
+        font-size: 1rem;
+        padding: 0 1rem;
+      }
+
+      .notify-container {
+        flex-direction: column;
+        padding: 0 1.5rem;
+      }
+
+      input[type="email"] {
+        width: 100%;
+        text-align: center;
+      }
+
+      button {
+        padding: 1.2rem 2.5rem;
+        width: 100%;
+      }
+
+      .logo {
+        width: 260px;
+      }
+
+      .contact-links {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+
+    .contact-section {
+      margin-top: 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      animation: fadeIn 1s ease-out 1s both;
+    }
+
+    .contact-section h3 {
+      font-size: 0.85rem;
+      color: #71717a;
+      text-transform: uppercase;
+      letter-spacing: 0.2rem;
+      font-weight: 700;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-links a {
+      color: #a1a1aa;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+
+    .contact-links a:hover {
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .contact-links svg {
+      width: 22px;
+      height: 22px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="grid-overlay"></div>
+  <div class="bg-glow"></div>
+
+  <div class="content-wrapper">
+    <div class="logo-container">
+      <img src="Frontend/public/cortex-logo.png" alt="Cortex IT Projects" class="logo" />
+    </div>
+
+    <div class="text-container">
+      <h1 class="coming-soon">Coming Soon</h1>
+      <p class="tagline">We are crafting something extraordinary. A new standard of digital innovation is on the
+        horizon.</p>
+    </div>
+
+    <form class="notify-container"
+      onsubmit="event.preventDefault(); alert('Thank you! We will notify you when we launch.'); this.reset();">
+      <input type="email" placeholder="Enter your email address" required />
+      <button type="submit">Notify Me</button>
+    </form>
+
+    <div class="contact-section">
+      <h3>Contact Us</h3>
+      <div class="contact-links">
+        <a href="mailto:cortexit.in@gmail.com">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          cortexit.in@gmail.com
+        </a>
+        <a href="https://www.instagram.com/cortexit.in" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+          </svg>
+          @cortexit.in
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    &copy; 2026 Cortex IT. All rights reserved.
+  </div>
+</body>
+
+</html>
